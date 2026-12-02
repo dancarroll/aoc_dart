@@ -124,7 +124,7 @@ final class AmbiguousEquation {
   /// Checks the value of the equation given a (potential partial) set of
   /// operators. If not enough operators are specified to accomodate all
   /// of the operands, this will use as many operands as possible.
-  int _checkEquationVal(final List<Operator> operators) {
+  int _checkEquationVal(List<Operator> operators) {
     var components = <Component>[];
 
     components.add(Value(operands[0]));

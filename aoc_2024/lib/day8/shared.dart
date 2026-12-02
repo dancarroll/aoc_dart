@@ -25,7 +25,7 @@ final class FrequencyMap {
 
   /// Returns true if the given location fits within the bounds of
   /// the map.
-  bool inBounds(final Location location) {
+  bool inBounds(Location location) {
     return location.x >= 0 &&
         location.x < height &&
         location.y >= 0 &&

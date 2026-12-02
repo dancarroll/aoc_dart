@@ -13,5 +13,5 @@ Future<int> calculate(File file) async {
   return result;
 }
 
-bool _canEquationBeTrue(final AmbiguousEquation equation) =>
+bool _canEquationBeTrue(AmbiguousEquation equation) =>
     equation.canBeValid([Add(), Multiply(), Concatenation()]);

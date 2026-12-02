@@ -11,7 +11,7 @@ final class Range {
   Range(this.start, this.end);
 
   /// Parse the range from a string input: "start-end"
-  factory Range.parse(final String input) {
+  factory Range.parse(String input) {
     final parts = input.split('-');
     final start = int.parse(parts[0]);
     final end = int.parse(parts[1]);

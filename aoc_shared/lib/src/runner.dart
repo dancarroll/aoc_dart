@@ -15,10 +15,10 @@ final _stopwatch = Stopwatch();
 /// Runs both parts for a day, and prints their output as well as the
 /// elapsed time to run each part.
 Future<void> runDay({
-  required final Year year,
-  required final Day day,
-  required final DayFunction part1,
-  required final DayFunction part2,
+  required Year year,
+  required Day day,
+  required DayFunction part1,
+  required DayFunction part2,
   List<AdditionalPart> additional = const [],
   runSample = true,
   runReal = true,
@@ -53,9 +53,9 @@ Future<void> runDay({
 }
 
 Future<void> runFile({
-  required final File file,
-  required final DayFunction func,
-  required final String partDescription,
+  required File file,
+  required DayFunction func,
+  required String partDescription,
 }) async {
   _stopwatch.reset();
   _stopwatch.start();

@@ -86,7 +86,7 @@ final class Update {
 
   /// Returns true if this update is valid, given the provided
   /// rules graph.
-  bool isValid({required final RulesGraph rules}) {
+  bool isValid({required RulesGraph rules}) {
     var node = rules[pages[0]];
 
     var i = 1;
@@ -101,7 +101,7 @@ final class Update {
 
   /// Uses the rules in the rules graph to sort this update's
   /// page values.
-  void sortViaRules({required final RulesGraph rules}) {
+  void sortViaRules({required RulesGraph rules}) {
     pages.sort((a, b) {
       final nodeA = rules[a];
       final nodeB = rules[b];

@@ -10,7 +10,7 @@ Future<List<int>> loadData(File file) async {
 /// Returns the number of digits in the given integer.
 ///
 /// Does not support integers above 15 digits.
-int numDigits(final int num) => switch (num) {
+int numDigits(int num) => switch (num) {
   < 10 => 1,
   < 100 => 2,
   < 1000 => 3,

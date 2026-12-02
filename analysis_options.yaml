@@ -26,7 +26,6 @@ linter:
     - parameter_assignments
     - prefer_asserts_with_message
     - prefer_final_in_for_each
-   # - prefer_final_parameters
     - unnecessary_lambdas
     - unnecessary_statements
     - unreachable_from_main

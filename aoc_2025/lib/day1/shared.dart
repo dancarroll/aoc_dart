@@ -8,7 +8,7 @@ final class Rotation {
 
   Rotation(this.direction, this.clicks);
 
-  factory Rotation.fromString(final String input) {
+  factory Rotation.fromString(String input) {
     final direction = input[0] == 'L' ? Direction.left : Direction.right;
     final clicks = int.parse(input.substring(1));
     return Rotation(direction, clicks);

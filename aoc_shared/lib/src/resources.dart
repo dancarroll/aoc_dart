@@ -86,8 +86,8 @@ final class Resources {
 
   /// Create a file reference for the given day.
   File fileByName(
-    final Year year,
-    final String name, {
+    Year year,
+    String name, {
     String? filenameSuffix,
   }) => _internalFile(
     rootDir: year.rootDir,

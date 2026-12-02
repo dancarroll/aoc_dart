@@ -50,11 +50,11 @@ int _calculatePosition(List<String> lines, int row, int col) {
 }
 
 int _calculateDirection({
-  required final List<String> lines,
-  required final int row,
-  required final int col,
-  required final int rowDir,
-  required final int colDir,
+  required List<String> lines,
+  required int row,
+  required int col,
+  required int rowDir,
+  required int colDir,
 }) {
   if (rowDir == 0 && colDir == 0) return 0;
 
