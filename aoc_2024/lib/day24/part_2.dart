@@ -139,9 +139,10 @@ List<int> _getIncorrectBits(Map<String, Wire> wires) {
 /// Returns a list of output wire names that are incorrect, based on the
 /// expected value.
 List<String> _getIncorrectOutputWires(Map<String, Wire> wires) {
-  return _getIncorrectBits(
-    wires,
-  ).map((i) => i.toString().padLeft(2, '0')).map((s) => 'z$s').toList();
+  return _getIncorrectBits(wires)
+      .map((i) => i.toString().padLeft(2, '0'))
+      .map((s) => 'z$s')
+      .toList();
 }
 
 /// Returns the integer number based on the binary values of the

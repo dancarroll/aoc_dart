@@ -85,15 +85,12 @@ final class Resources {
       fileByName(year, day.name, filenameSuffix: filenameSuffix);
 
   /// Create a file reference for the given day.
-  File fileByName(
-    Year year,
-    String name, {
-    String? filenameSuffix,
-  }) => _internalFile(
-    rootDir: year.rootDir,
-    name: name,
-    filenameSuffix: filenameSuffix,
-  );
+  File fileByName(Year year, String name, {String? filenameSuffix}) =>
+      _internalFile(
+        rootDir: year.rootDir,
+        name: name,
+        filenameSuffix: filenameSuffix,
+      );
 
   File _internalFile({
     required String rootDir,
