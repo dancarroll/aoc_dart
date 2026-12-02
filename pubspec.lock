@@ -31,6 +31,13 @@ packages:
       relative: true
     source: path
     version: "1.0.0"
+  aoc_2026:
+    dependency: "direct main"
+    description:
+      path: aoc_2026
+      relative: true
+    source: path
+    version: "1.0.0"
   aoc_shared:
     dependency: "direct main"
     description:

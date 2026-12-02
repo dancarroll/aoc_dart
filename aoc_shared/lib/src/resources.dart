@@ -21,7 +21,8 @@ enum ResourceType {
 /// Represents each year in Advent of Code.
 enum Year {
   y2024,
-  y2025;
+  y2025,
+  y2026;
 
   String get number => name.substring(1);
 
