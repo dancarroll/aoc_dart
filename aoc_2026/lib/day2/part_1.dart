@@ -16,17 +16,5 @@ import 'shared.dart';
 Future<int> calculate(File file) async {
   final input = await loadData(file);
 
-  var totalDistance = 0;
-  var curr = Color.red;
-  for (final nextColor in input) {
-    var distance = nextColor.index - curr.index;
-    if (distance <= 0) {
-      distance += Color.values.length;
-    }
-
-    totalDistance += distance;
-    curr = nextColor;
-  }
-
-  return totalDistance;
+  return computeDistance(steps: input);
 }

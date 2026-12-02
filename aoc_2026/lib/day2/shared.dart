@@ -8,6 +8,24 @@ Future<Iterable<Color>> loadData(File file) async {
   return lines[0].split('').map(Color.fromString);
 }
 
+/// Computes the distance traveled from the [start] color after iterating
+/// through each of the given [steps].
+int computeDistance({required Iterable<Color> steps, Color start = Color.red}) {
+  var totalDistance = 0;
+  var curr = Color.red;
+  for (final nextColor in steps) {
+    var distance = nextColor.index - curr.index;
+    if (distance <= 0) {
+      distance += Color.values.length;
+    }
+
+    totalDistance += distance;
+    curr = nextColor;
+  }
+
+  return totalDistance;
+}
+
 enum Color {
   red,
   orange,
@@ -24,5 +42,15 @@ enum Color {
     'b' => blue,
     'v' => violet,
     _ => throw FormatException('Unexpected character {$input}'),
+  };
+
+  @override
+  String toString() => switch (this) {
+    red => 'r',
+    orange => 'o',
+    yellow => 'y',
+    green => 'g',
+    blue => 'b',
+    violet => 'v',
   };
 }
