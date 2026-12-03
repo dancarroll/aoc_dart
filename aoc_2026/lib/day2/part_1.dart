@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'shared.dart';
 
+/// --- Day 2: Fulminating Farmland ---
+///
 /// Given a series of waypoints in the following order:
 /// - r - red
 /// - o - orange
