@@ -12,11 +12,11 @@ void main() {
     final file = resources.file(year, day);
 
     test('part1', () async {
-      expect(await part1.calculate(file), 30);
+      expect(await part1.calculate(file), 91);
     });
 
     test('part2', () async {
-      expect(await part2.calculate(file), 0);
+      expect(await part2.calculate(file), 196);
     });
   });
 
@@ -29,7 +29,7 @@ void main() {
     });
 
     test('part2', () async {
-      expect(await part2.calculate(file), 0);
+      expect(await part2.calculate(file), 1696);
     });
   });
 }
