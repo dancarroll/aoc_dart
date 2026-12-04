@@ -48,16 +48,3 @@ int countSquaresFromOnePoint({required Map map, required Point<int> topLeft}) {
 
   return count;
 }
-
-/// Given two points, determine if a a square exists in the map.
-bool doesSquareExistFromTwoPoints({
-  required Map map,
-  required Point<int> topLeft,
-  required Point<int> topRight,
-}) {
-  final int delta = topRight.x - topLeft.x;
-  final bottomLeft = Point(topLeft.x, topLeft.y + delta);
-  final bottomRight = Point(topRight.x, topRight.y + delta);
-
-  return map.trees.containsAll([bottomLeft, bottomRight]);
-}

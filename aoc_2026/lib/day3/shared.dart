@@ -31,3 +31,17 @@ Future<Map> loadData(File file) async {
 
   return Map(trees, height: lines.length, width: maxCols);
 }
+
+/// Given two points, determine if a a square exists in the map.
+bool doesSquareExistFromTwoPoints({
+  required Map map,
+  required Point<int> topLeft,
+  required Point<int> topRight,
+}) {
+  final int deltaX = topRight.x - topLeft.x;
+  final int deltaY = topRight.y - topLeft.y;
+  final bottomLeft = Point(topLeft.x - deltaY, topLeft.y + deltaX);
+  final bottomRight = Point(topRight.x - deltaY, topRight.y + deltaX);
+
+  return map.trees.containsAll([bottomLeft, bottomRight]);
+}
