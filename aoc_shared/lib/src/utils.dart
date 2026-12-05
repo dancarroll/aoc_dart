@@ -37,3 +37,17 @@ List<(T, T)> pairsFromIterables<T>(Iterable<T> one, Iterable<T> two) {
   }
   return records;
 }
+
+Iterable<List<T>> cartesianProductLazy<T>(Iterable<T> items, int k) sync* {
+  if (k < 0) return;
+  if (k == 0) {
+    yield [];
+    return;
+  }
+
+  for (final item in items) {
+    for (final rest in cartesianProductLazy(items, k - 1)) {
+      yield [item, ...rest];
+    }
+  }
+}
