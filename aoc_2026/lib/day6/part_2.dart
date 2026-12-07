@@ -28,14 +28,19 @@ Future<String> calculate(File file) async {
       ? {'1': Point(47, 30), '2': Point(29, 59), '3': Point(56, 35)}
       : {'1': Point(11, 20), '2': Point(10, 22), '3': Point(12, 20)};
 
+  // Pre-calculate the distances to all nodes from each of the corners.
+  final distancesFromCorners = corners.asMap().map(
+    (unused, corner) => MapEntry(
+      corner,
+      shortestDistances(corner)
+          .map((light, distance) => MapEntry(light.id, distance)),
+    ),
+  );
+
   // We don't know the orientation of the grid, so try placing all four
   // corners in the starting (0,0) spot.
   for (final corner in corners) {
-    // Start by calculating all distances from the first corner.
-    final distancesFromA = <String, int>{};
-    for (final light in input.entries) {
-      distancesFromA[light.key] = shortestDistance(corner, light.value);
-    }
+    final distancesFromA = distancesFromCorners[corner]!;
 
     // Next, pick an adjacent corner (not the opposite corner!).
     final cornerDistancesFromA = distancesFromA.entries
@@ -60,7 +65,7 @@ Future<String> calculate(File file) async {
         lightMap: input,
         distancesFromA: distancesFromA,
         gridDimension: gridDimension,
-        secondCorner: secondCorner,
+        distancesFromB: distancesFromCorners[secondCorner]!,
         targetId: file.path.contains('real_data') ? '2026' : '7',
         knownCoordinates: knownCoordinates,
       );
@@ -75,8 +80,8 @@ Future<String> calculate(File file) async {
 
 /// Attempts to find the coordinates of the light with id [targetId].
 /// Calculates coordinates based on distances from two corners. Distances from
-/// the first corner should be provided via [distancesFromA], and the second
-/// corner should be provided in [secondCorner].
+/// the first corner should be provided via [distancesFromA], and distances from
+/// the second corner should be provided in [distancesFromB].
 ///
 /// The given list of [knownCoordinates] will be used to determine whether the
 /// two corners represent the bottom of the grid. If not, returns null. If
@@ -84,17 +89,11 @@ Future<String> calculate(File file) async {
 Point<int>? findCoordinates({
   required Map<String, Light> lightMap,
   required Map<String, int> distancesFromA,
-  required Light secondCorner,
+  required Map<String, int> distancesFromB,
   required int gridDimension,
   required String targetId,
   required Map<String, Point<int>> knownCoordinates,
 }) {
-  // Now calculate the distances from the second corner.
-  final distancesFromB = <String, int>{};
-  for (final light in lightMap.entries) {
-    distancesFromB[light.key] = shortestDistance(secondCorner, light.value);
-  }
-
   // Calculate the expected coordinates of the known lights.
   final coordinates = <String, Point<int>>{};
   for (final id in ['1', '2', '3', targetId]) {

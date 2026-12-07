@@ -1,7 +1,8 @@
 import 'dart:collection';
 import 'dart:io';
 
-///
+/// Loads data from a file containing a list of light ids, and the
+/// other light ids connected to each light.
 Future<Map<String, Light>> loadData(File file) async {
   final lines = await file.readAsLines();
 
@@ -26,8 +27,12 @@ Future<Map<String, Light>> loadData(File file) async {
   return lightMap;
 }
 
+/// Represents a light in a grid.
 final class Light {
+  /// Id of the light.
   final String id;
+
+  /// List of other lights directly connected to this light.
   final List<Light> connections = [];
 
   Light({required this.id});
@@ -36,8 +41,7 @@ final class Light {
   String toString() => 'Light $id';
 }
 
-/// Calculate the shortest distance from [start] to [end] in based on the lights
-/// and connections represented in [lightMap].
+/// Calculate the shortest distance from [start] to [end].
 int shortestDistance(Light start, Light end) {
   if (start == end) return 0;
 
@@ -58,4 +62,22 @@ int shortestDistance(Light start, Light end) {
   }
 
   throw StateError('Did not find path between {start} and {end}');
+}
+
+/// Calculate the shortest distances from [start]
+Map<Light, int> shortestDistances(Light start) {
+  final queue = Queue<(Light, int)>()..add((start, 0));
+  final visited = {start: 0};
+
+  while (queue.isNotEmpty) {
+    final (current, distance) = queue.removeFirst();
+    for (final neighbor in current.connections) {
+      if (!visited.keys.contains(neighbor)) {
+        visited[neighbor] = distance + 1;
+        queue.add((neighbor, distance + 1));
+      }
+    }
+  }
+
+  return visited;
 }

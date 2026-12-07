@@ -48,15 +48,15 @@ Future<String> calculate(File file) async {
 /// halfway distance point, and returns all lights that are reachable in that
 /// distance.
 Iterable<Light> middleDistanceLights(Iterable<Light> lights, Light start) {
-  final distancesFromStart = [
-    for (final light in lights) (light, shortestDistance(start, light)),
-  ];
-  distancesFromStart.sortBy((r) => r.$2);
+  final distancesFromStart = shortestDistances(start).entries
+      .where((e) => lights.contains(e.key))
+      .toList();
+  distancesFromStart.sortBy((e) => e.value);
 
   final middleDistance =
       distancesFromStart[(distancesFromStart.length / 2).toInt()];
 
   return distancesFromStart
-      .where((r) => r.$2 == middleDistance.$2)
-      .map((r) => r.$1);
+      .where((e) => e.value == middleDistance.value)
+      .map((e) => e.key);
 }
