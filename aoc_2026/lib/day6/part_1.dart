@@ -1,4 +1,3 @@
-import 'dart:collection';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
@@ -10,7 +9,7 @@ import 'shared.dart';
 /// Given an input listing ids of lights, and the list of other lights
 /// they are connected to, find and return the id of the middle light.
 /// Lights are guaranteed to be laid out in a square grid.
-Future<int> calculate(File file) async {
+Future<String> calculate(File file) async {
   final input = await loadData(file);
 
   // We know the input is a square grid, so we can find the corners by
@@ -42,31 +41,7 @@ Future<int> calculate(File file) async {
     middleDistanceLightsFromSecondCorner.length == 1,
     'Expect only one element remaining',
   );
-  return int.parse(middleDistanceLightsFromSecondCorner.first.id);
-}
-
-/// Calculate the shortest distance from [start] to [end] in based on the lights
-/// and connections represented in [lightMap].
-int shortestDistance(Light start, Light end) {
-  if (start == end) return 0;
-
-  final queue = Queue<(Light, int)>()..add((start, 0));
-  final visited = {start};
-
-  while (queue.isNotEmpty) {
-    final (current, distance) = queue.removeFirst();
-    for (final neighbor in current.connections) {
-      if (neighbor == end) {
-        return distance + 1;
-      }
-
-      if (visited.add(neighbor)) {
-        queue.add((neighbor, distance + 1));
-      }
-    }
-  }
-
-  throw StateError('Did not find path between {start} and {end}');
+  return middleDistanceLightsFromSecondCorner.first.id;
 }
 
 /// Calculates the distance from [start] to all lights in [lightMap]. Finds the

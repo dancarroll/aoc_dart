@@ -1,3 +1,4 @@
+import 'dart:collection';
 import 'dart:io';
 
 ///
@@ -33,4 +34,28 @@ final class Light {
 
   @override
   String toString() => 'Light $id';
+}
+
+/// Calculate the shortest distance from [start] to [end] in based on the lights
+/// and connections represented in [lightMap].
+int shortestDistance(Light start, Light end) {
+  if (start == end) return 0;
+
+  final queue = Queue<(Light, int)>()..add((start, 0));
+  final visited = {start};
+
+  while (queue.isNotEmpty) {
+    final (current, distance) = queue.removeFirst();
+    for (final neighbor in current.connections) {
+      if (neighbor == end) {
+        return distance + 1;
+      }
+
+      if (visited.add(neighbor)) {
+        queue.add((neighbor, distance + 1));
+      }
+    }
+  }
+
+  throw StateError('Did not find path between {start} and {end}');
 }
